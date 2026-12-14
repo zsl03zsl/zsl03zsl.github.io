@@ -1,27 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zhang EV Butler</title>
-  <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; padding: 3rem 1.5rem; background: #0d1117; color: #e6edf3; }
-    main { max-width: 720px; margin: 0 auto; }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    p { line-height: 1.7; color: #b7c0cc; }
-    ul { line-height: 1.9; color: #b7c0cc; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zhang EV Butler — Personal EV Data Dashboard</title>
+<meta name="description" content="A personal, non-commercial developer project: an electric vehicle data dashboard for battery, trip and charging analytics.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;margin:0;background:#0d1117;color:#e6edf3;line-height:1.7}
+main{max-width:820px;margin:0 auto;padding:3.5rem 1.5rem 4rem}
+.badge{display:inline-block;padding:.2rem .7rem;border:1px solid #2ea043;border-radius:999px;color:#3fb950;font-size:.85rem}
+h1{font-size:2.6rem;margin:.6rem 0 .4rem;letter-spacing:-.02em}
+.sub{color:#9fb0c3;font-size:1.1rem;margin-top:0}
+h2{margin-top:2.4rem;font-size:1.35rem;border-bottom:1px solid #21262d;padding-bottom:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:1rem}
+.card{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin:.1rem 0 .4rem;font-size:1.02rem}
+.card p{margin:0;color:#9fb0c3;font-size:.95rem}
+ul{color:#c9d4e3;padding-left:1.2rem}
+code{background:#161b22;border:1px solid #21262d;border-radius:6px;padding:.1rem .35rem}
+footer{margin-top:3rem;color:#7d8ea3;font-size:.9rem;border-top:1px solid #21262d;padding-top:1rem}
+a{color:#58a6ff}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Zhang EV Butler</h1>
-    <p>A personal electric vehicle data dashboard project, built to track and understand everyday EV usage.</p>
-    <ul>
-      <li>Battery level and charging insights</li>
-      <li>Trip history and driving patterns</li>
-      <li>Energy consumption analysis</li>
-    </ul>
-    <p>This is a personal, non-commercial developer project hosted on GitHub Pages.</p>
-  </main>
+<main>
+<span class="badge">Personal developer project</span>
+<h1>Zhang EV Butler</h1>
+<p class="sub">A personal electric-vehicle data dashboard I am building to understand my own car: how it charges, how it drains while parked, and what each trip really costs.</p>
+
+<h2>What it does</h2>
+<div class="grid">
+<div class="card"><h3>Battery &amp; charging</h3><p>Charge level, estimated range, charging sessions, peak/off-peak electricity cost ledger and cost per kilometre.</p></div>
+<div class="card"><h3>Trip tracking</h3><p>Per-trip distance, energy used, efficiency in Wh/km, and high-consumption attribution by temperature and route.</p></div>
+<div class="card"><h3>Parked drain diagnosis</h3><p>Overnight drain analysis separating Sentry Mode, cabin protection and sleep/wake behaviour.</p></div>
+<div class="card"><h3>Battery health</h3><p>Long-term usable-capacity estimation from charging sessions, plotted against time and odometer.</p></div>
+<div class="card"><h3>Route energy planning</h3><p>Arrival and round-trip state-of-charge estimates with Supercharger stop options when charge runs low.</p></div>
+<div class="card"><h3>Daily &amp; weekly reviews</h3><p>Concise summaries of distance, consumption, charging spend and anomalies that actually need attention.</p></div>
+</div>
+
+<h2>How it is built</h2>
+<ul>
+<li>Vehicle data via the official Tesla Fleet API, personal account, free tier — event-level polling designed to never wake the car unnecessarily.</li>
+<li>Static project home on GitHub Pages; dashboard and data pipeline under active development.</li>
+<li>Privacy first: one car, one owner, no accounts, no tracking, no commercial use.</li>
+</ul>
+
+<h2>Roadmap</h2>
+<ul>
+<li>OAuth callback and partner-domain registration for the Fleet API application.</li>
+<li>Charging heatmap, tire-pressure trends and firmware-update history.</li>
+<li>Footprint map and monthly/annual energy reviews with CSV export.</li>
+</ul>
+
+<footer>Built by Zhang as a personal, non-commercial software project. Source and updates live on <a href="https://github.com/zsl03zsl">GitHub</a>.</footer>
+</main>
 </body>
 </html>
